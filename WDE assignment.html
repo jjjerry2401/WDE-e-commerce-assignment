@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Portal | Demo</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; padding: 0;
+      background-color: #f6f8fb;
+      color: #111;
+    }
+    header {
+      background: linear-gradient(90deg, #ffffff, #e9f1ff);
+      padding: 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      color: #2b87f0;
+    }
+    nav a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 600;
+    }
+    nav a.active, nav a:hover {
+      color: #2b87f0;
+      border-bottom: 2px solid #2b87f0;
+    }
+    section {
+      padding: 20px;
+      display: none;
+    }
+    section.active { display: block; }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    h2 { color: #2b87f0; }
+    .products {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    .card {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      flex: 1 1 250px;
+      background: #fff;
+    }
+    .card button {
+      margin-top: 10px;
+      background: #2b87f0;
+      color: #fff;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .card button:hover { opacity: 0.9; }
+    form input, form textarea {
+      width: 100%;
+      padding: 8px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    form button {
+      background: #2b87f0;
+      color: #fff;
+      padding: 8px 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    form .error { color: red; font-size: 13px; }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #fff;
+      border-top: 1px solid #ddd;
+      margin-top: 20px;
+    }
+    ul { list-style: none; padding: 0; }
+    .muted { color: gray; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ShopDemo</h1>
+    <nav>
+      <a href="#" class="active" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('products')">Products</a>
+      <a href="#" onclick="showSection('orders')">Orders</a>
+      <a href="#" onclick="showSection('wishlist')">Wishlist</a>
+      <a href="#" onclick="showSection('contact')">Contact Us</a>
+      <a href="#" onclick="showSection('about')">About Us</a>
+      <a href="#" onclick="showSection('login')">login </a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="home" class="active">
+      <h2>Welcome to ShopDemo</h2>
+      <p>Your one-stop online store for quality products!</p>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="products">
+      <h2>Products</h2>
+      <div class="products" id="product-list"></div>
+    </section>
+
+    <!-- ORDERS -->
+    <section id="orders">
+      <h2>Your Orders</h2>
+      <ul id="order-list"></ul>
+    </section>
+
+    <!-- WISHLIST -->
+    <section id="wishlist">
+      <h2>Your Wishlist</h2>
+      <ul id="wishlist-items"></ul>
+    </section>
+
+    <!-- CONTACT US -->
+    <section id="contact">
+      <h2>Contact Us</h2>
+      <form id="care-form">
+        <label>Your Message</label>
+        <textarea id="care-msg" placeholder="Enter your message..."></textarea>
+        <button type="submit">Send Message</button>
+        <p class="muted" id="care-status"></p>
+      </form>
+
+      <h3>Report an Issue</h3>
+      <form id="report-form">
+        <label>Describe Issue</label>
+        <textarea id="report-msg" placeholder="Describe your issue..."></textarea>
+        <button type="submit">Submit Report</button>
+        <p class="muted" id="report-status"></p>
+      </form>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <h2>About Us</h2>
+      <p>ShopDemo is a demo e-commerce portal designed to simulate an online store experience similar to Flipkart or Amazon.</p>
+    </section>
+
+    <!-- LOGIN & REGISTER -->
+    <section id="auth">
+      <h2>User Registration</h2>
+      <form id="register-form">
+        <label>Name</label>
+        <input type="text" id="reg-name" />
+        <label>Email</label>
+        <input type="email" id="reg-email" />
+        <label>Password</label>
+        <input type="password" id="reg-pass" />
+        <button type="submit">Register</button>
+        <p class="error" id="reg-error"></p>
+      </form>
+
+      <h2>Login</h2>
+      <form id="login-form">
+        <label>Email</label>
+        <input type="email" id="log-email" />
+        <label>Password</label>
+        <input type="password" id="log-pass" />
+        <button type="submit">Login</button>
+        <p class="error" id="log-error"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 ShopDemo | E-Commerce Project</p>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: 'Wireless Headphones', price: 2499 },
+      { id: 2, name: 'Smartphone"', price: 19999 },
+      { id: 3, name: 'Laptop 14"', price: 45999 },
+    ];
+    const productList = document.getElementById('product-list');
+    const orderList = document.getElementById('order-list');
+    const wishlistItems = document.getElementById('wishlist-items');
+
+    let orders = [];
+    let wishlist = [];
+
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+      event.target.classList.add('active');
+    }
+
+    function renderProducts() {
+      productList.innerHTML = products.map(p => `
+        <div class="card">
+          <h3>${p.name}</h3>
+          <p>Price: ₹${p.price}</p>
+          <button onclick="addOrder(${p.id})">Add to Orders</button>
+          <button onclick="addWishlist(${p.id})">Add to Wishlist</button>
+        </div>
+      `).join('');
+    }
+
+    function addOrder(id) {
+      const prod = products.find(p => p.id === id);
+      orders.push(prod);
+      updateOrders();
+      alert(`${prod.name} added to Orders`);
+    }
+
+    function addWishlist(id) {
+      const prod = products.find(p => p.id === id);
+      wishlist.push(prod);
+      updateWishlist();
+      alert(`${prod.name} added to Wishlist`);
+    }
+
+    function updateOrders() {
+      orderList.innerHTML = orders.map(o => `<li>${o.name} - ₹${o.price}</li>`).join('');
+    }
+
+    function updateWishlist() {
+      wishlistItems.innerHTML = wishlist.map(w => `<li>${w.name} - ₹${w.price}</li>`).join('');
+    }
+    document.getElementById('register-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('reg-name').value.trim();
+      const email = document.getElementById('reg-email').value.trim();
+      const pass = document.getElementById('reg-pass').value.trim();
+      const error = document.getElementById('reg-error');
+      const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+      const passRegex = /^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{6,}$/;
+      if (!name) return error.textContent = 'Name is required';
+      if (!emailRegex.test(email)) return error.textContent = 'Invalid email';
+      if (!passRegex.test(pass)) return error.textContent = 'Password must be at least 6 characters, include letters and numbers';
+      error.textContent = 'Registration Successful!';
+    });
+
+    document.getElementById('login-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const email = document.getElementById('log-email').value.trim();
+      const pass = document.getElementById('log-pass').value.trim();
+      const error = document.getElementById('log-error');
+      if (!email) return error.textContent = 'Email required';
+      if (!pass) return error.textContent = 'Password required';
+      error.textContent = 'Login successful!';
+    });
+
+    document.getElementById('care-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const msg = document.getElementById('care-msg').value.trim();
+      document.getElementById('care-status').textContent = msg ? 'Message sent successfully!' : 'Please enter your message';
+    });
+    document.getElementById('report-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const msg = document.getElementById('report-msg').value.trim();
+      document.getElementById('report-status').textContent = msg ? 'Report submitted successfully!' : 'Please describe the issue';
+    });
+    renderProducts();
+  </script>
+</body>
+</html>
